@@ -123,9 +123,26 @@ export interface PlayerAppearance {
    * setting.
    */
   mode: PlayerThemeMode;
+
+  /**
+   * Brand specifies the logo shown in the control bar. Omitted when the Project has
+   * none.
+   */
+  brand?: PlayerBrand;
+
+  /**
+   * Watermark specifies the logo shown over the video. Omitted when the Project has
+   * none.
+   */
+  watermark?: PlayerWatermark;
 }
 
 export interface PlayerAppearanceParams {
+  /**
+   * Brand specifies a logo shown in the control bar. Omit for no logo.
+   */
+  brand?: PlayerBrandParams;
+
   /**
    * Dark specifies the player colours in dark mode. Omit to use the default dark
    * colours.
@@ -133,8 +150,8 @@ export interface PlayerAppearanceParams {
   dark?: PlayerPaletteParams;
 
   /**
-   * HiddenControls lists the player buttons to hide. Defaults to an empty list.
-   * Other buttons appear when the browser and video support them.
+   * HiddenControls lists the player buttons to hide. Defaults to ["pip"]. Other
+   * buttons appear when the browser and video support them.
    */
   hidden_controls?: Array<PlayerControl>;
 
@@ -150,6 +167,49 @@ export interface PlayerAppearanceParams {
    * auto.
    */
   mode?: PlayerThemeMode;
+
+  /**
+   * Watermark specifies a logo shown over the video. Omit for no watermark.
+   */
+  watermark?: PlayerWatermarkParams;
+}
+
+export interface PlayerBrand {
+  /**
+   * ImageUrl specifies the URL of the control-bar logo, served by Chunkify's CDN.
+   */
+  image_url: string;
+
+  /**
+   * Label specifies the logo's accessible name. Omitted when not set.
+   */
+  label?: string;
+
+  /**
+   * LinkUrl specifies the page the logo opens in a new tab. Omitted when the logo
+   * has no link.
+   */
+  link_url?: string;
+}
+
+export interface PlayerBrandParams {
+  /**
+   * ImageUrl specifies the control-bar logo. Send a data:image/png, data:image/webp
+   * or data:image/jpeg base64 URL to upload a new image, up to 256 KB and 2048
+   * pixels on each side. Send the current image_url to keep the saved image.
+   */
+  image_url: string;
+
+  /**
+   * Label specifies the logo's accessible name, such as your company name.
+   */
+  label?: string;
+
+  /**
+   * LinkUrl specifies an http or https page the logo opens in a new tab. Omit for a
+   * logo without a link.
+   */
+  link_url?: string;
 }
 
 export type PlayerControl = 'captions' | 'settings' | 'pip' | 'fullscreen' | 'cast' | 'airplay' | 'mute';
@@ -161,34 +221,111 @@ export interface PlayerPalette {
   accent: string;
 
   /**
-   * Primary specifies the colour of text and control icons.
+   * Primary specifies the colour of control icons and text.
    */
   primary: string;
 
   /**
-   * Secondary specifies the colour of player buttons.
+   * Secondary specifies the background colour of player buttons. #00000000 makes the
+   * buttons transparent.
    */
   secondary: string;
 }
 
 export interface PlayerPaletteParams {
   /**
-   * Accent specifies the colour of progress and active controls, as #rrggbb.
+   * Accent specifies the colour of progress and active controls, as #rrggbb or
+   * #rrggbbaa.
    */
   accent: string;
 
   /**
-   * Primary specifies the colour of text and control icons, as #rrggbb.
+   * Primary specifies the colour of control icons and text, as #rrggbb or #rrggbbaa.
    */
   primary: string;
 
   /**
-   * Secondary specifies the colour of player buttons, as #rrggbb.
+   * Secondary specifies the background colour of player buttons, as #rrggbb or
+   * #rrggbbaa. Use #00000000 for transparent buttons.
    */
   secondary: string;
 }
 
 export type PlayerThemeMode = 'auto' | 'light' | 'dark';
+
+export interface PlayerWatermark {
+  /**
+   * Autohide specifies whether the watermark hides with the player controls.
+   */
+  autohide: boolean;
+
+  /**
+   * ImageUrl specifies the URL of the watermark image, served by Chunkify's CDN.
+   */
+  image_url: string;
+
+  /**
+   * Offset specifies the watermark's distance from its corner, as a percentage of
+   * the player's smaller side.
+   */
+  offset: number;
+
+  /**
+   * Opacity specifies the watermark's opacity, from 0 to 1.
+   */
+  opacity: number;
+
+  /**
+   * Position specifies the corner that holds the watermark.
+   */
+  position: PlayerWatermarkPosition;
+
+  /**
+   * Size specifies the watermark's size, as a percentage of its default size.
+   */
+  size: number;
+}
+
+export interface PlayerWatermarkParams {
+  /**
+   * ImageUrl specifies the watermark image. Send a data:image/png, data:image/webp
+   * or data:image/jpeg base64 URL to upload a new image, up to 256 KB and 2048
+   * pixels on each side. Send the current image_url to keep the saved image.
+   */
+  image_url: string;
+
+  /**
+   * Autohide specifies whether the watermark hides with the player controls.
+   * Defaults to false.
+   */
+  autohide?: boolean;
+
+  /**
+   * Offset specifies the watermark's distance from its corner, as a percentage of
+   * the player's smaller side. From 0 to 20. Defaults to 3.
+   */
+  offset?: number;
+
+  /**
+   * Opacity specifies the watermark's opacity, from 0 (invisible) to 1 (opaque).
+   * Defaults to 1.
+   */
+  opacity?: number;
+
+  /**
+   * Position specifies the corner that holds the watermark. Defaults to top-right.
+   */
+  position?: PlayerWatermarkPosition;
+
+  /**
+   * Size specifies the watermark's size, as a percentage of its default size, which
+   * is 10% of the player's smaller side. For example, 50 shows it at half size and
+   * 120 at 120%. From 1 to 300. Defaults to 100.
+   */
+  size?: number;
+}
+
+export type PlayerWatermarkPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
 
 export interface Project {
   /**
@@ -293,10 +430,15 @@ export declare namespace Projects {
   export {
     type PlayerAppearance as PlayerAppearance,
     type PlayerAppearanceParams as PlayerAppearanceParams,
+    type PlayerBrand as PlayerBrand,
+    type PlayerBrandParams as PlayerBrandParams,
     type PlayerControl as PlayerControl,
     type PlayerPalette as PlayerPalette,
     type PlayerPaletteParams as PlayerPaletteParams,
     type PlayerThemeMode as PlayerThemeMode,
+    type PlayerWatermark as PlayerWatermark,
+    type PlayerWatermarkParams as PlayerWatermarkParams,
+    type PlayerWatermarkPosition as PlayerWatermarkPosition,
     type Project as Project,
     type ProjectListResponse as ProjectListResponse,
     type ProjectCreateParams as ProjectCreateParams,

@@ -174,8 +174,9 @@ export interface AnalyticsConnection {
 
   /**
    * DefaultForDashboard selects this connection for Chunkify dashboard players,
-   * public previews, the playground and newly generated snippets. It does not change
-   * existing external players. At most one connection per project is selected.
+   * public previews, the Player page and newly generated snippets. It does not
+   * change existing external players. At most one connection per project is
+   * selected.
    */
   default_for_dashboard: boolean;
 
@@ -321,11 +322,11 @@ export interface ConnectionUpdateParams {
 
   /**
    * Body param: DefaultForDashboard selects this ready connection for Chunkify
-   * dashboard players, public previews, the playground and newly generated snippets.
-   * Requires a public ingest key. Setting true replaces the previous default
-   * atomically. Setting false disables dashboard tracking if no default remains;
-   * another connection is not selected automatically. Existing external players keep
-   * their own configuration.
+   * dashboard players, public previews, the Player page and newly generated
+   * snippets. Requires a public ingest key. Setting true replaces the previous
+   * default atomically. Setting false disables dashboard tracking if no default
+   * remains; another connection is not selected automatically. Existing external
+   * players keep their own configuration.
    */
   default_for_dashboard?: boolean;
 
