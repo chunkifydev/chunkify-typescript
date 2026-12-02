@@ -128,81 +128,20 @@ export interface PlayerAppearance {
    * Brand specifies the logo shown in the control bar. Omitted when the Project has
    * none.
    */
-  brand?: PlayerAppearance.Brand;
+  brand?: PlayerBrand;
 
   /**
    * Watermark specifies the logo shown over the video. Omitted when the Project has
    * none.
    */
-  watermark?: PlayerAppearance.Watermark;
-}
-
-export namespace PlayerAppearance {
-  /**
-   * Brand specifies the logo shown in the control bar. Omitted when the Project has
-   * none.
-   */
-  export interface Brand {
-    /**
-     * ImageUrl specifies the URL of the control-bar logo, served by Chunkify's CDN.
-     */
-    image_url: string;
-
-    /**
-     * Label specifies the logo's accessible name. Omitted when not set.
-     */
-    label?: string;
-
-    /**
-     * LinkUrl specifies the page the logo opens in a new tab. Omitted when the logo
-     * has no link.
-     */
-    link_url?: string;
-  }
-
-  /**
-   * Watermark specifies the logo shown over the video. Omitted when the Project has
-   * none.
-   */
-  export interface Watermark {
-    /**
-     * Autohide specifies whether the watermark hides with the player controls.
-     */
-    autohide: boolean;
-
-    /**
-     * ImageUrl specifies the URL of the watermark image, served by Chunkify's CDN.
-     */
-    image_url: string;
-
-    /**
-     * Offset specifies the watermark's distance from its corner, as a percentage of
-     * the player's smaller side.
-     */
-    offset: number;
-
-    /**
-     * Opacity specifies the watermark's opacity, from 0 to 1.
-     */
-    opacity: number;
-
-    /**
-     * Position specifies the corner that holds the watermark.
-     */
-    position: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
-
-    /**
-     * Size specifies the watermark's size, as a percentage of its default size.
-     */
-    size: number;
-  }
+  watermark?: PlayerWatermark;
 }
 
 export interface PlayerAppearanceParams {
   /**
    * Brand specifies a logo shown in the control bar. Omit for no logo.
    */
-  brand?: PlayerAppearanceParams.Brand;
+  brand?: PlayerBrandParams;
 
   /**
    * Dark specifies the player colours in dark mode. Omit to use the default dark
@@ -232,74 +171,45 @@ export interface PlayerAppearanceParams {
   /**
    * Watermark specifies a logo shown over the video. Omit for no watermark.
    */
-  watermark?: PlayerAppearanceParams.Watermark;
+  watermark?: PlayerWatermarkParams;
 }
 
-export namespace PlayerAppearanceParams {
+export interface PlayerBrand {
   /**
-   * Brand specifies a logo shown in the control bar. Omit for no logo.
+   * ImageUrl specifies the URL of the control-bar logo, served by Chunkify's CDN.
    */
-  export interface Brand {
-    /**
-     * ImageUrl specifies the control-bar logo. Send a data:image/png, data:image/webp
-     * or data:image/jpeg base64 URL to upload a new image, up to 256 KB and 2048
-     * pixels on each side. Send the current image_url to keep the saved image.
-     */
-    image_url: string;
-
-    /**
-     * Label specifies the logo's accessible name, such as your company name.
-     */
-    label?: string;
-
-    /**
-     * LinkUrl specifies an http or https page the logo opens in a new tab. Omit for a
-     * logo without a link.
-     */
-    link_url?: string;
-  }
+  image_url: string;
 
   /**
-   * Watermark specifies a logo shown over the video. Omit for no watermark.
+   * Label specifies the logo's accessible name. Omitted when not set.
    */
-  export interface Watermark {
-    /**
-     * ImageUrl specifies the watermark image. Send a data:image/png, data:image/webp
-     * or data:image/jpeg base64 URL to upload a new image, up to 256 KB and 2048
-     * pixels on each side. Send the current image_url to keep the saved image.
-     */
-    image_url: string;
+  label?: string;
 
-    /**
-     * Autohide specifies whether the watermark hides with the player controls.
-     * Defaults to false.
-     */
-    autohide?: boolean;
+  /**
+   * LinkUrl specifies the page the logo opens in a new tab. Omitted when the logo
+   * has no link.
+   */
+  link_url?: string;
+}
 
-    /**
-     * Offset specifies the watermark's distance from its corner, as a percentage of
-     * the player's smaller side. From 0 to 20. Defaults to 3.
-     */
-    offset?: number;
+export interface PlayerBrandParams {
+  /**
+   * ImageUrl specifies the control-bar logo. Send a data:image/png, data:image/webp
+   * or data:image/jpeg base64 URL to upload a new image, up to 256 KB and 2048
+   * pixels on each side. Send the current image_url to keep the saved image.
+   */
+  image_url: string;
 
-    /**
-     * Opacity specifies the watermark's opacity, from 0 (invisible) to 1 (opaque).
-     * Defaults to 1.
-     */
-    opacity?: number;
+  /**
+   * Label specifies the logo's accessible name, such as your company name.
+   */
+  label?: string;
 
-    /**
-     * Position specifies the corner that holds the watermark. Defaults to top-right.
-     */
-    position?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
-
-    /**
-     * Size specifies the watermark's size, as a percentage of its default size, which
-     * is 10% of the player's smaller side. For example, 50 shows it at half size and
-     * 120 at 120%. From 1 to 300. Defaults to 100.
-     */
-    size?: number;
-  }
+  /**
+   * LinkUrl specifies an http or https page the logo opens in a new tab. Omit for a
+   * logo without a link.
+   */
+  link_url?: string;
 }
 
 export type PlayerControl = 'captions' | 'settings' | 'pip' | 'fullscreen' | 'cast' | 'airplay' | 'mute';
@@ -342,6 +252,80 @@ export interface PlayerPaletteParams {
 }
 
 export type PlayerThemeMode = 'auto' | 'light' | 'dark';
+
+export interface PlayerWatermark {
+  /**
+   * Autohide specifies whether the watermark hides with the player controls.
+   */
+  autohide: boolean;
+
+  /**
+   * ImageUrl specifies the URL of the watermark image, served by Chunkify's CDN.
+   */
+  image_url: string;
+
+  /**
+   * Offset specifies the watermark's distance from its corner, as a percentage of
+   * the player's smaller side.
+   */
+  offset: number;
+
+  /**
+   * Opacity specifies the watermark's opacity, from 0 to 1.
+   */
+  opacity: number;
+
+  /**
+   * Position specifies the corner that holds the watermark.
+   */
+  position: PlayerWatermarkPosition;
+
+  /**
+   * Size specifies the watermark's size, as a percentage of its default size.
+   */
+  size: number;
+}
+
+export interface PlayerWatermarkParams {
+  /**
+   * ImageUrl specifies the watermark image. Send a data:image/png, data:image/webp
+   * or data:image/jpeg base64 URL to upload a new image, up to 256 KB and 2048
+   * pixels on each side. Send the current image_url to keep the saved image.
+   */
+  image_url: string;
+
+  /**
+   * Autohide specifies whether the watermark hides with the player controls.
+   * Defaults to false.
+   */
+  autohide?: boolean;
+
+  /**
+   * Offset specifies the watermark's distance from its corner, as a percentage of
+   * the player's smaller side. From 0 to 20. Defaults to 3.
+   */
+  offset?: number;
+
+  /**
+   * Opacity specifies the watermark's opacity, from 0 (invisible) to 1 (opaque).
+   * Defaults to 1.
+   */
+  opacity?: number;
+
+  /**
+   * Position specifies the corner that holds the watermark. Defaults to top-right.
+   */
+  position?: PlayerWatermarkPosition;
+
+  /**
+   * Size specifies the watermark's size, as a percentage of its default size, which
+   * is 10% of the player's smaller side. For example, 50 shows it at half size and
+   * 120 at 120%. From 1 to 300. Defaults to 100.
+   */
+  size?: number;
+}
+
+export type PlayerWatermarkPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
 
 export interface Project {
   /**
@@ -446,10 +430,15 @@ export declare namespace Projects {
   export {
     type PlayerAppearance as PlayerAppearance,
     type PlayerAppearanceParams as PlayerAppearanceParams,
+    type PlayerBrand as PlayerBrand,
+    type PlayerBrandParams as PlayerBrandParams,
     type PlayerControl as PlayerControl,
     type PlayerPalette as PlayerPalette,
     type PlayerPaletteParams as PlayerPaletteParams,
     type PlayerThemeMode as PlayerThemeMode,
+    type PlayerWatermark as PlayerWatermark,
+    type PlayerWatermarkParams as PlayerWatermarkParams,
+    type PlayerWatermarkPosition as PlayerWatermarkPosition,
     type Project as Project,
     type ProjectListResponse as ProjectListResponse,
     type ProjectCreateParams as ProjectCreateParams,

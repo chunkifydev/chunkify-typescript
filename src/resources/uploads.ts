@@ -234,6 +234,33 @@ export interface Upload {
   upload_url?: string;
 }
 
+/**
+ * UploadCompletion identifies a completed Upload and the media it created. Read
+ * the Upload with its id for the remaining fields.
+ */
+export interface UploadCompletion {
+  /**
+   * Id is the identifier of the completed Upload
+   */
+  id: string;
+
+  /**
+   * SourceId is the id of the Source created from the Upload
+   */
+  source_id: string;
+
+  /**
+   * Status is always "completed"
+   */
+  status: 'completed';
+
+  /**
+   * AssetId is the id of the Asset created from the Upload. Present when the Upload
+   * was created with create_asset, until that Asset is deleted.
+   */
+  asset_id?: string;
+}
+
 export interface UploadCreateStorageParams {
   /**
    * Storage belonging to this Project. Omit to use the Project default.
@@ -297,40 +324,12 @@ export interface UploadCompleteResponse {
   /**
    * Data contains the completed Upload
    */
-  data: UploadCompleteResponse.Data;
+  data: UploadCompletion;
 
   /**
    * Status indicates the response status "success"
    */
   status: 'success';
-}
-
-export namespace UploadCompleteResponse {
-  /**
-   * Data contains the completed Upload
-   */
-  export interface Data {
-    /**
-     * Id is the identifier of the completed Upload
-     */
-    id: string;
-
-    /**
-     * SourceId is the id of the Source created from the Upload
-     */
-    source_id: string;
-
-    /**
-     * Status is always "completed"
-     */
-    status: 'completed';
-
-    /**
-     * AssetId is the id of the Asset created from the Upload. Present when the Upload
-     * was created with create_asset, until that Asset is deleted.
-     */
-    asset_id?: string;
-  }
 }
 
 export interface UploadCreateParams {
@@ -449,6 +448,7 @@ export interface UploadCompleteParams {
 export declare namespace Uploads {
   export {
     type Upload as Upload,
+    type UploadCompletion as UploadCompletion,
     type UploadCreateStorageParams as UploadCreateStorageParams,
     type UploadMultipartPartParams as UploadMultipartPartParams,
     type UploadMultipartSession as UploadMultipartSession,
