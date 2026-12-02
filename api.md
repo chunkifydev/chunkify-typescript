@@ -221,6 +221,12 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/projects/projects.ts">PlayerAppearance</a></code>
+- <code><a href="./src/resources/projects/projects.ts">PlayerAppearanceParams</a></code>
+- <code><a href="./src/resources/projects/projects.ts">PlayerControl</a></code>
+- <code><a href="./src/resources/projects/projects.ts">PlayerPalette</a></code>
+- <code><a href="./src/resources/projects/projects.ts">PlayerPaletteParams</a></code>
+- <code><a href="./src/resources/projects/projects.ts">PlayerThemeMode</a></code>
 - <code><a href="./src/resources/projects/projects.ts">Project</a></code>
 - <code><a href="./src/resources/projects/projects.ts">ProjectListResponse</a></code>
 
@@ -380,6 +386,7 @@ Types:
 - <code><a href="./src/resources/uploads.ts">UploadMultipartPartParams</a></code>
 - <code><a href="./src/resources/uploads.ts">UploadMultipartSession</a></code>
 - <code><a href="./src/resources/uploads.ts">UploadMultipartSignedPart</a></code>
+- <code><a href="./src/resources/uploads.ts">UploadCompleteResponse</a></code>
 
 Methods:
 
@@ -387,7 +394,7 @@ Methods:
 - <code title="get /uploads/{uploadId}">client.uploads.<a href="./src/resources/uploads.ts">retrieve</a>(uploadID) -> Upload</code>
 - <code title="get /uploads">client.uploads.<a href="./src/resources/uploads.ts">list</a>({ ...params }) -> UploadsPaginatedResults</code>
 - <code title="delete /uploads/{uploadId}">client.uploads.<a href="./src/resources/uploads.ts">delete</a>(uploadID) -> void</code>
-- <code title="post /uploads/completion/{token}">client.uploads.<a href="./src/resources/uploads.ts">complete</a>(token, { ...params }) -> void</code>
+- <code title="post /uploads/completion/{token}">client.uploads.<a href="./src/resources/uploads.ts">complete</a>(token, { ...params }) -> UploadCompleteResponse</code>
 
 # Webhooks
 

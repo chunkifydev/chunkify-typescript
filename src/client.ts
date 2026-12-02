@@ -130,6 +130,7 @@ import {
 import {
   Upload,
   UploadCompleteParams,
+  UploadCompleteResponse,
   UploadCreateParams,
   UploadCreateStorageParams,
   UploadListParams,
@@ -245,6 +246,12 @@ import {
   WebmVp9,
 } from './resources/jobs/jobs';
 import {
+  PlayerAppearance,
+  PlayerAppearanceParams,
+  PlayerControl,
+  PlayerPalette,
+  PlayerPaletteParams,
+  PlayerThemeMode,
   Project,
   ProjectCreateParams,
   ProjectListResponse,
@@ -1243,6 +1250,12 @@ export declare namespace Chunkify {
 
   export {
     Projects as Projects,
+    type PlayerAppearance as PlayerAppearance,
+    type PlayerAppearanceParams as PlayerAppearanceParams,
+    type PlayerControl as PlayerControl,
+    type PlayerPalette as PlayerPalette,
+    type PlayerPaletteParams as PlayerPaletteParams,
+    type PlayerThemeMode as PlayerThemeMode,
     type Project as Project,
     type ProjectListResponse as ProjectListResponse,
     type ProjectCreateParams as ProjectCreateParams,
@@ -1335,6 +1348,7 @@ export declare namespace Chunkify {
     type UploadMultipartPartParams as UploadMultipartPartParams,
     type UploadMultipartSession as UploadMultipartSession,
     type UploadMultipartSignedPart as UploadMultipartSignedPart,
+    type UploadCompleteResponse as UploadCompleteResponse,
     type UploadsPaginatedResults as UploadsPaginatedResults,
     type UploadCreateParams as UploadCreateParams,
     type UploadListParams as UploadListParams,
