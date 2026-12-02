@@ -94,13 +94,14 @@ export class Uploads extends APIResource {
    * body; multipart Uploads send every part number and storage ETag. Chunkify
    * verifies the assembled object and atomically creates the Source and optional
    * Asset. An Asset destination conflict returns 409 and fails the Upload without
-   * committing Source, Asset, or usage changes. Valid retries return 204 without
-   * duplicate side effects. Retry network errors, 429, and 5xx responses with
-   * bounded backoff.
+   * committing Source, Asset, or usage changes. Returns the completed Upload's id
+   * with the created source_id and, when requested, asset_id. Valid retries return
+   * the same response without duplicate side effects. Retry network errors, 429, and
+   * 5xx responses with bounded backoff.
    *
    * @example
    * ```ts
-   * await client.uploads.complete('token', {
+   * const response = await client.uploads.complete('token', {
    *   parts: [{ part_number: 1, etag: '"abc123"' }],
    * });
    * ```
@@ -109,13 +110,8 @@ export class Uploads extends APIResource {
     token: string,
     body: UploadCompleteParams | null | undefined = {},
     options?: RequestOptions,
-  ): APIPromise<void> {
-    return this._client.post(path`/uploads/completion/${token}`, {
-      body,
-      ...options,
-      headers: buildHeaders([{ Accept: '*/*' }, options?.headers]),
-      __security: {},
-    });
+  ): APIPromise<UploadCompleteResponse> {
+    return this._client.post(path`/uploads/completion/${token}`, { body, ...options, __security: {} });
   }
 }
 
@@ -297,6 +293,46 @@ export interface UploadMultipartSignedPart {
   upload_url: string;
 }
 
+export interface UploadCompleteResponse {
+  /**
+   * Data contains the completed Upload
+   */
+  data: UploadCompleteResponse.Data;
+
+  /**
+   * Status indicates the response status "success"
+   */
+  status: 'success';
+}
+
+export namespace UploadCompleteResponse {
+  /**
+   * Data contains the completed Upload
+   */
+  export interface Data {
+    /**
+     * Id is the identifier of the completed Upload
+     */
+    id: string;
+
+    /**
+     * SourceId is the id of the Source created from the Upload
+     */
+    source_id: string;
+
+    /**
+     * Status is always "completed"
+     */
+    status: 'completed';
+
+    /**
+     * AssetId is the id of the Asset created from the Upload. Present when the Upload
+     * was created with create_asset, until that Asset is deleted.
+     */
+    asset_id?: string;
+  }
+}
+
 export interface UploadCreateParams {
   /**
    * CreateAsset specifies whether to create an Asset after Upload completion.
@@ -417,6 +453,7 @@ export declare namespace Uploads {
     type UploadMultipartPartParams as UploadMultipartPartParams,
     type UploadMultipartSession as UploadMultipartSession,
     type UploadMultipartSignedPart as UploadMultipartSignedPart,
+    type UploadCompleteResponse as UploadCompleteResponse,
     type UploadsPaginatedResults as UploadsPaginatedResults,
     type UploadCreateParams as UploadCreateParams,
     type UploadListParams as UploadListParams,

@@ -130,6 +130,7 @@ import {
 import {
   Upload,
   UploadCompleteParams,
+  UploadCompleteResponse,
   UploadCreateParams,
   UploadCreateStorageParams,
   UploadListParams,
@@ -1347,6 +1348,7 @@ export declare namespace Chunkify {
     type UploadMultipartPartParams as UploadMultipartPartParams,
     type UploadMultipartSession as UploadMultipartSession,
     type UploadMultipartSignedPart as UploadMultipartSignedPart,
+    type UploadCompleteResponse as UploadCompleteResponse,
     type UploadsPaginatedResults as UploadsPaginatedResults,
     type UploadCreateParams as UploadCreateParams,
     type UploadListParams as UploadListParams,
