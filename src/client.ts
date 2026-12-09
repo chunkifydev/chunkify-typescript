@@ -128,6 +128,14 @@ import {
   TranscodingsPaginatedResults,
 } from './resources/transcodings';
 import {
+  UploadLink,
+  UploadLinkCreateParams,
+  UploadLinkListParams,
+  UploadLinkUpdateParams,
+  UploadLinks,
+  UploadLinksPaginatedResults,
+} from './resources/upload-links';
+import {
   Upload,
   UploadCompleteParams,
   UploadCompleteResponse,
@@ -1103,6 +1111,7 @@ export class Chunkify {
   thumbnails: API.Thumbnails = new API.Thumbnails(this);
   tokens: API.Tokens = new API.Tokens(this);
   transcodings: API.Transcodings = new API.Transcodings(this);
+  uploadLinks: API.UploadLinks = new API.UploadLinks(this);
   uploads: API.Uploads = new API.Uploads(this);
   webhooks: API.Webhooks = new API.Webhooks(this);
   workflows: API.Workflows = new API.Workflows(this);
@@ -1120,6 +1129,7 @@ Chunkify.Storages = Storages;
 Chunkify.Thumbnails = Thumbnails;
 Chunkify.Tokens = Tokens;
 Chunkify.Transcodings = Transcodings;
+Chunkify.UploadLinks = UploadLinks;
 Chunkify.Uploads = UploadsAPIUploads;
 Chunkify.Webhooks = Webhooks;
 Chunkify.Workflows = Workflows;
@@ -1350,6 +1360,15 @@ export declare namespace Chunkify {
     type TranscodingCreateParams as TranscodingCreateParams,
     type TranscodingListParams as TranscodingListParams,
     type TranscodingDeleteParams as TranscodingDeleteParams,
+  };
+
+  export {
+    UploadLinks as UploadLinks,
+    type UploadLink as UploadLink,
+    type UploadLinksPaginatedResults as UploadLinksPaginatedResults,
+    type UploadLinkCreateParams as UploadLinkCreateParams,
+    type UploadLinkUpdateParams as UploadLinkUpdateParams,
+    type UploadLinkListParams as UploadLinkListParams,
   };
 
   export {
