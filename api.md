@@ -382,6 +382,20 @@ Methods:
 - <code title="delete /transcodings/{transcodingId}">client.transcodings.<a href="./src/resources/transcodings.ts">delete</a>(transcodingID, { ...params }) -> void</code>
 - <code title="post /transcodings/{transcodingId}/cancel">client.transcodings.<a href="./src/resources/transcodings.ts">cancel</a>(transcodingID) -> void</code>
 
+# UploadLinks
+
+Types:
+
+- <code><a href="./src/resources/upload-links.ts">UploadLink</a></code>
+
+Methods:
+
+- <code title="post /upload-links">client.uploadLinks.<a href="./src/resources/upload-links.ts">create</a>({ ...params }) -> UploadLink</code>
+- <code title="get /upload-links/{uploadLinkId}">client.uploadLinks.<a href="./src/resources/upload-links.ts">retrieve</a>(uploadLinkID) -> UploadLink</code>
+- <code title="patch /upload-links/{uploadLinkId}">client.uploadLinks.<a href="./src/resources/upload-links.ts">update</a>(uploadLinkID, { ...params }) -> void</code>
+- <code title="get /upload-links">client.uploadLinks.<a href="./src/resources/upload-links.ts">list</a>({ ...params }) -> UploadLinksPaginatedResults</code>
+- <code title="delete /upload-links/{uploadLinkId}">client.uploadLinks.<a href="./src/resources/upload-links.ts">delete</a>(uploadLinkID) -> void</code>
+
 # Uploads
 
 Types:

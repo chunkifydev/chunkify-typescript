@@ -90,6 +90,7 @@ describe('resource assets', () => {
           source_id: 'x',
           status: 'preparing',
           storage_id: 'storage_id',
+          upload_link_id: 'x',
         },
         { path: '/_stainless_unknown_path' },
       ),
