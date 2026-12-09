@@ -199,6 +199,14 @@ export {
   type TranscodingsPaginatedResults,
 } from './transcodings';
 export {
+  UploadLinks,
+  type UploadLink,
+  type UploadLinkCreateParams,
+  type UploadLinkUpdateParams,
+  type UploadLinkListParams,
+  type UploadLinksPaginatedResults,
+} from './upload-links';
+export {
   Uploads,
   type Upload,
   type UploadCompletion,
