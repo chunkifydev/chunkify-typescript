@@ -196,8 +196,9 @@ export interface Upload {
 
   /**
    * CreatedVia specifies how the resource was created: api for API requests,
-   * dashboard for the Chunkify dashboard, mcp for MCP clients, and workflow for
-   * Workflow actions. Omitted when the creator is unknown.
+   * dashboard for the Chunkify dashboard, mcp for MCP clients, workflow for Workflow
+   * actions, and upload_link for public uploads through an upload link. Omitted when
+   * the creator is unknown.
    */
   created_via?: Shared.CreatedVia;
 
@@ -416,6 +417,11 @@ export interface UploadListParams extends PaginatedResultsParams {
    * Filter by input Storage ID.
    */
   storage_id?: string;
+
+  /**
+   * Filter Uploads started through this upload link.
+   */
+  upload_link_id?: string;
 }
 
 export namespace UploadListParams {

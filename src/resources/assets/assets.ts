@@ -241,8 +241,9 @@ export interface Asset {
 
   /**
    * CreatedVia specifies how the resource was created: api for API requests,
-   * dashboard for the Chunkify dashboard, mcp for MCP clients, and workflow for
-   * Workflow actions. Omitted when the creator is unknown.
+   * dashboard for the Chunkify dashboard, mcp for MCP clients, workflow for Workflow
+   * actions, and upload_link for public uploads through an upload link. Omitted when
+   * the creator is unknown.
    */
   created_via?: Shared.CreatedVia;
 
@@ -298,6 +299,14 @@ export interface Asset {
    * crop coordinates.
    */
   timeline_previews?: AssetTimelinePreviews;
+
+  /**
+   * UploadLinkId specifies the upload link the video was uploaded through, such as
+   * from a video field in a website form. Compare it with your link's ID to check
+   * that a submitted Asset ID came from your form. Omitted for Assets created any
+   * other way, and after the link is deleted.
+   */
+  upload_link_id?: string;
 }
 
 /**
@@ -1393,6 +1402,11 @@ export interface AssetListParams extends PaginatedResultsParams {
    * Filter by output Storage ID.
    */
   storage_id?: string;
+
+  /**
+   * Filter Assets created through this upload link.
+   */
+  upload_link_id?: string;
 }
 
 export namespace AssetListParams {
