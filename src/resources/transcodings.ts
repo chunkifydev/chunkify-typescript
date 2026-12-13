@@ -587,13 +587,13 @@ export interface TranscodingM4aAac {
 
   /**
    * AudioBitrate specifies the output audio bitrate in bits per second. Defaults
-   * to 128000.
+   * to 128000. Ignored when the source has no audio.
    */
   audio_bitrate?: number;
 
   /**
    * AudioSamplerate specifies the output sample rate in Hz. Defaults to 48000. WebM
-   * Opus audio uses 48000.
+   * Opus audio uses 48000. Ignored when the source has no audio.
    */
   audio_samplerate?:
     | 8000
@@ -611,7 +611,7 @@ export interface TranscodingM4aAac {
 
   /**
    * Channels specifies the output channel count. Defaults to stereo. Six channels
-   * means 5.1; eight means 7.1.
+   * means 5.1; eight means 7.1. Ignored when the source has no audio.
    */
   channels?: 1 | 2 | 6 | 8;
 
@@ -639,13 +639,13 @@ export interface TranscodingMP4Av1 {
 
   /**
    * AudioBitrate specifies the output audio bitrate in bits per second. Defaults
-   * to 128000.
+   * to 128000. Ignored when the source has no audio.
    */
   audio_bitrate?: number;
 
   /**
    * AudioSamplerate specifies the output sample rate in Hz. Defaults to 48000. WebM
-   * Opus audio uses 48000.
+   * Opus audio uses 48000. Ignored when the source has no audio.
    */
   audio_samplerate?:
     | 8000
@@ -669,7 +669,7 @@ export interface TranscodingMP4Av1 {
 
   /**
    * Channels specifies the output channel count. Defaults to stereo. Six channels
-   * means 5.1; eight means 7.1.
+   * means 5.1; eight means 7.1. Ignored when the source has no audio.
    */
   channels?: 1 | 2 | 6 | 8;
 
@@ -682,8 +682,9 @@ export interface TranscodingMP4Av1 {
   crf?: number;
 
   /**
-   * DisableAudio omits the audio stream. Defaults to false. A source without audio
-   * produces video only.
+   * DisableAudio omits the audio stream. Defaults to false. Audio settings cannot be
+   * combined with it. A source without audio produces video only and ignores audio
+   * settings.
    */
   disable_audio?: boolean;
 
@@ -802,13 +803,13 @@ export interface TranscodingMP4H264 {
 
   /**
    * AudioBitrate specifies the output audio bitrate in bits per second. Defaults
-   * to 128000.
+   * to 128000. Ignored when the source has no audio.
    */
   audio_bitrate?: number;
 
   /**
    * AudioSamplerate specifies the output sample rate in Hz. Defaults to 48000. WebM
-   * Opus audio uses 48000.
+   * Opus audio uses 48000. Ignored when the source has no audio.
    */
   audio_samplerate?:
     | 8000
@@ -832,7 +833,7 @@ export interface TranscodingMP4H264 {
 
   /**
    * Channels specifies the output channel count. Defaults to stereo. Six channels
-   * means 5.1; eight means 7.1.
+   * means 5.1; eight means 7.1. Ignored when the source has no audio.
    */
   channels?: 1 | 2 | 6 | 8;
 
@@ -845,8 +846,9 @@ export interface TranscodingMP4H264 {
   crf?: number;
 
   /**
-   * DisableAudio omits the audio stream. Defaults to false. A source without audio
-   * produces video only.
+   * DisableAudio omits the audio stream. Defaults to false. Audio settings cannot be
+   * combined with it. A source without audio produces video only and ignores audio
+   * settings.
    */
   disable_audio?: boolean;
 
@@ -978,13 +980,13 @@ export interface TranscodingMP4H265 {
 
   /**
    * AudioBitrate specifies the output audio bitrate in bits per second. Defaults
-   * to 128000.
+   * to 128000. Ignored when the source has no audio.
    */
   audio_bitrate?: number;
 
   /**
    * AudioSamplerate specifies the output sample rate in Hz. Defaults to 48000. WebM
-   * Opus audio uses 48000.
+   * Opus audio uses 48000. Ignored when the source has no audio.
    */
   audio_samplerate?:
     | 8000
@@ -1008,7 +1010,7 @@ export interface TranscodingMP4H265 {
 
   /**
    * Channels specifies the output channel count. Defaults to stereo. Six channels
-   * means 5.1; eight means 7.1.
+   * means 5.1; eight means 7.1. Ignored when the source has no audio.
    */
   channels?: 1 | 2 | 6 | 8;
 
@@ -1021,8 +1023,9 @@ export interface TranscodingMP4H265 {
   crf?: number;
 
   /**
-   * DisableAudio omits the audio stream. Defaults to false. A source without audio
-   * produces video only.
+   * DisableAudio omits the audio stream. Defaults to false. Audio settings cannot be
+   * combined with it. A source without audio produces video only and ignores audio
+   * settings.
    */
   disable_audio?: boolean;
 
@@ -1191,13 +1194,13 @@ export interface TranscodingWebmVp9 {
 
   /**
    * AudioBitrate specifies the output audio bitrate in bits per second. Defaults
-   * to 128000.
+   * to 128000. Ignored when the source has no audio.
    */
   audio_bitrate?: number;
 
   /**
    * AudioSamplerate specifies the output sample rate in Hz. Defaults to 48000. WebM
-   * Opus audio uses 48000.
+   * Opus audio uses 48000. Ignored when the source has no audio.
    */
   audio_samplerate?:
     | 8000
@@ -1221,7 +1224,7 @@ export interface TranscodingWebmVp9 {
 
   /**
    * Channels specifies the output channel count. Defaults to stereo. Six channels
-   * means 5.1; eight means 7.1.
+   * means 5.1; eight means 7.1. Ignored when the source has no audio.
    */
   channels?: 1 | 2 | 6 | 8;
 
@@ -1242,8 +1245,9 @@ export interface TranscodingWebmVp9 {
   crf?: number;
 
   /**
-   * DisableAudio omits the audio stream. Defaults to false. A source without audio
-   * produces video only.
+   * DisableAudio omits the audio stream. Defaults to false. Audio settings cannot be
+   * combined with it. A source without audio produces video only and ignores audio
+   * settings.
    */
   disable_audio?: boolean;
 
