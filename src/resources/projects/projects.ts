@@ -35,7 +35,8 @@ export class Projects extends APIResource {
 
   /**
    * Retrieve a Project in your team by its ID, including its name, slug, default
-   * Storage, Asset defaults, and default Workflow.
+   * Storage, Asset defaults, and default Workflow. A Project token can read only its
+   * own Project.
    *
    * @example
    * ```ts
@@ -44,10 +45,7 @@ export class Projects extends APIResource {
    */
   retrieve(projectID: string, options?: RequestOptions): APIPromise<Project> {
     return (
-      this._client.get(path`/projects/${projectID}`, {
-        ...options,
-        __security: { teamAccessTokenAuth: true },
-      }) as APIPromise<{ data: Project }>
+      this._client.get(path`/projects/${projectID}`, options) as APIPromise<{ data: Project }>
     )._thenUnwrap((obj) => obj.data);
   }
 
@@ -71,7 +69,8 @@ export class Projects extends APIResource {
 
   /**
    * List the Projects in the team that owns the access token, with each Project's
-   * name, slug, default Storage, and Asset defaults.
+   * name, slug, default Storage, and Asset defaults. With a Project token, the list
+   * contains only that token's Project.
    *
    * @example
    * ```ts
@@ -79,7 +78,7 @@ export class Projects extends APIResource {
    * ```
    */
   list(options?: RequestOptions): APIPromise<ProjectListResponse> {
-    return this._client.get('/projects', { ...options, __security: { teamAccessTokenAuth: true } });
+    return this._client.get('/projects', options);
   }
 
   /**
