@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/chunkifydev/chunkify-typescript/compare/v1.1.0...v1.1.1) (2026-12-21)
+
+
+### Chores
+
+* sync OpenAPI schema from Chunkify v4.14.0 ([6db7e5b](https://github.com/chunkifydev/chunkify-typescript/commit/6db7e5b69bdf80d68a294c1dfccd72abcc09a316))
+
 ## [1.1.0](https://github.com/chunkifydev/chunkify-typescript/compare/v1.0.3...v1.1.0) (2026-12-09)
 
 
